@@ -29,6 +29,28 @@ export function PaymentForm() {
     setLoading(true);
     
     try {
+      // Check if Paystack is loaded
+      if (!window.PaystackPop) {
+        toast({
+          title: "Payment System Loading",
+          description: "Please wait a moment for the payment system to load, then try again.",
+          variant: "destructive",
+        });
+        setLoading(false);
+        return;
+      }
+
+      const publicKey = import.meta.env.VITE_PAYSTACK_PUBLIC_KEY;
+      if (!publicKey) {
+        toast({
+          title: "Configuration Error",
+          description: "Payment system is not properly configured. Please contact support.",
+          variant: "destructive",
+        });
+        setLoading(false);
+        return;
+      }
+
       const reference = generatePaymentReference();
       const amount = 29 * 100; // Convert to kobo (Paystack uses smallest currency unit)
 
@@ -41,7 +63,7 @@ export function PaymentForm() {
       });
 
       const paystack = initializePaystack({
-        key: import.meta.env.VITE_PAYSTACK_PUBLIC_KEY || '',
+        key: publicKey,
         email: user.email,
         amount: amount,
         ref: reference,
@@ -80,17 +102,18 @@ export function PaymentForm() {
             title: "Payment Cancelled",
             description: "You can try again when ready.",
           });
+          setLoading(false);
         },
       });
 
       paystack.openIframe();
     } catch (error) {
+      console.error('Payment initialization error:', error);
       toast({
         title: "Payment Error",
         description: "Failed to initialize payment. Please try again.",
         variant: "destructive",
       });
-    } finally {
       setLoading(false);
     }
   };
