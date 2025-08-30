@@ -166,15 +166,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         maxScore += question.points;
         const userAnswer = answers[question.id];
         
-        if (question.correctAnswer && userAnswer === question.correctAnswer) {
-          totalScore += question.points;
-        }
-        
         if (!sectionScores[question.section]) {
           sectionScores[question.section] = 0;
         }
+        
+        // Score multiple choice questions (reading/listening)
         if (question.correctAnswer && userAnswer === question.correctAnswer) {
+          totalScore += question.points;
           sectionScores[question.section] += question.points;
+        }
+        // Score essay and audio response questions (writing/speaking)
+        else if (!question.correctAnswer && userAnswer && userAnswer.length > 10) {
+          // Give partial points for essays and audio responses if they provided an answer
+          const partialPoints = Math.floor(question.points * 0.7); // 70% for providing a reasonable response
+          totalScore += partialPoints;
+          sectionScores[question.section] += partialPoints;
         }
       });
 

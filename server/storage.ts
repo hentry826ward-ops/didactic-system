@@ -152,6 +152,78 @@ export class MemStorage implements IStorage {
         correctAnswer: "Increased greenhouse gas emissions from human activities",
         points: 1,
       },
+      {
+        id: randomUUID(),
+        section: "reading",
+        questionNumber: 2,
+        questionType: "multiple_choice",
+        content: {
+          passage: "The internet has revolutionized the way we communicate, learn, and conduct business. Social media platforms have connected billions of people worldwide, enabling instant communication across vast distances. However, this connectivity has also raised concerns about privacy, data security, and the spread of misinformation.",
+          question: "What concern about the internet is mentioned in the passage?",
+          options: [
+            "High costs of internet access",
+            "Slow connection speeds",
+            "Privacy and data security issues",
+            "Limited global coverage"
+          ]
+        },
+        correctAnswer: "Privacy and data security issues",
+        points: 1,
+      },
+      {
+        id: randomUUID(),
+        section: "reading",
+        questionNumber: 3,
+        questionType: "multiple_choice",
+        content: {
+          passage: "Artificial intelligence is transforming numerous industries, from healthcare to transportation. Machine learning algorithms can now diagnose diseases, predict market trends, and even create artistic works. While AI offers tremendous potential benefits, experts warn about the need for ethical guidelines and proper regulation to ensure responsible development.",
+          question: "What do experts emphasize about AI development?",
+          options: [
+            "The need for faster processing speeds",
+            "The importance of ethical guidelines and regulation",
+            "The requirement for more funding",
+            "The necessity of international cooperation"
+          ]
+        },
+        correctAnswer: "The importance of ethical guidelines and regulation",
+        points: 1,
+      },
+      {
+        id: randomUUID(),
+        section: "reading",
+        questionNumber: 4,
+        questionType: "multiple_choice",
+        content: {
+          passage: "Renewable energy sources such as solar, wind, and hydroelectric power are becoming increasingly cost-effective alternatives to fossil fuels. Many countries are investing heavily in green technology to reduce their carbon footprint and achieve energy independence. The transition to renewable energy is seen as crucial for sustainable development.",
+          question: "Why are countries investing in renewable energy?",
+          options: [
+            "To reduce costs only",
+            "To reduce carbon footprint and achieve energy independence",
+            "To create more jobs",
+            "To compete with other nations"
+          ]
+        },
+        correctAnswer: "To reduce carbon footprint and achieve energy independence",
+        points: 1,
+      },
+      {
+        id: randomUUID(),
+        section: "reading",
+        questionNumber: 5,
+        questionType: "multiple_choice",
+        content: {
+          passage: "Remote work has become increasingly popular, especially after the global pandemic. Many employees appreciate the flexibility and improved work-life balance it offers. However, organizations face challenges in maintaining team cohesion and ensuring effective communication among remote workers.",
+          question: "What challenge do organizations face with remote work?",
+          options: [
+            "Higher operational costs",
+            "Maintaining team cohesion and effective communication",
+            "Increased employee turnover",
+            "Technical equipment failures"
+          ]
+        },
+        correctAnswer: "Maintaining team cohesion and effective communication",
+        points: 1,
+      }
     ];
 
     // Listening questions
@@ -174,6 +246,78 @@ export class MemStorage implements IStorage {
         correctAnswer: "Planning a vacation",
         points: 1,
       },
+      {
+        id: randomUUID(),
+        section: "listening",
+        questionNumber: 2,
+        questionType: "multiple_choice",
+        content: {
+          audioUrl: "/audio/sample2.mp3",
+          question: "According to the speaker, what is the most important skill for success?",
+          options: [
+            "Technical expertise",
+            "Communication skills",
+            "Financial knowledge",
+            "Creative thinking"
+          ]
+        },
+        correctAnswer: "Communication skills",
+        points: 1,
+      },
+      {
+        id: randomUUID(),
+        section: "listening",
+        questionNumber: 3,
+        questionType: "multiple_choice",
+        content: {
+          audioUrl: "/audio/sample3.mp3",
+          question: "What time does the meeting start?",
+          options: [
+            "9:00 AM",
+            "10:00 AM",
+            "11:00 AM",
+            "2:00 PM"
+          ]
+        },
+        correctAnswer: "10:00 AM",
+        points: 1,
+      },
+      {
+        id: randomUUID(),
+        section: "listening",
+        questionNumber: 4,
+        questionType: "multiple_choice",
+        content: {
+          audioUrl: "/audio/sample4.mp3",
+          question: "What is the speaker's recommendation for healthy living?",
+          options: [
+            "Exercise daily and eat balanced meals",
+            "Take vitamin supplements",
+            "Sleep at least 10 hours per day",
+            "Avoid all stress"
+          ]
+        },
+        correctAnswer: "Exercise daily and eat balanced meals",
+        points: 1,
+      },
+      {
+        id: randomUUID(),
+        section: "listening",
+        questionNumber: 5,
+        questionType: "multiple_choice",
+        content: {
+          audioUrl: "/audio/sample5.mp3",
+          question: "Why was the project delayed?",
+          options: [
+            "Lack of funding",
+            "Technical difficulties",
+            "Staff shortage",
+            "Weather conditions"
+          ]
+        },
+        correctAnswer: "Technical difficulties",
+        points: 1,
+      }
     ];
 
     // Writing questions
@@ -192,6 +336,34 @@ export class MemStorage implements IStorage {
         correctAnswer: null,
         points: 10,
       },
+      {
+        id: randomUUID(),
+        section: "writing",
+        questionNumber: 2,
+        questionType: "essay",
+        content: {
+          prompt: "Some people believe that social media has more negative effects than positive ones on society. Do you agree or disagree? Write a 200-250 word response with examples.",
+          timeLimit: 15,
+          minWords: 200,
+          maxWords: 250
+        },
+        correctAnswer: null,
+        points: 8,
+      },
+      {
+        id: randomUUID(),
+        section: "writing",
+        questionNumber: 3,
+        questionType: "essay",
+        content: {
+          prompt: "Write a formal email to your manager requesting time off for a family emergency. Your response should be 100-150 words.",
+          timeLimit: 10,
+          minWords: 100,
+          maxWords: 150
+        },
+        correctAnswer: null,
+        points: 7,
+      }
     ];
 
     // Speaking questions
@@ -209,6 +381,45 @@ export class MemStorage implements IStorage {
         correctAnswer: null,
         points: 5,
       },
+      {
+        id: randomUUID(),
+        section: "speaking",
+        questionNumber: 2,
+        questionType: "audio_response",
+        content: {
+          prompt: "Some people prefer to work alone, while others prefer to work in teams. Which do you prefer and why? Speak for 90 seconds.",
+          timeLimit: 90,
+          preparationTime: 30
+        },
+        correctAnswer: null,
+        points: 5,
+      },
+      {
+        id: randomUUID(),
+        section: "speaking",
+        questionNumber: 3,
+        questionType: "audio_response",
+        content: {
+          prompt: "Describe a challenging situation you faced and how you overcame it. Include specific details and the outcome.",
+          timeLimit: 120,
+          preparationTime: 45
+        },
+        correctAnswer: null,
+        points: 6,
+      },
+      {
+        id: randomUUID(),
+        section: "speaking",
+        questionNumber: 4,
+        questionType: "audio_response",
+        content: {
+          prompt: "What do you think will be the most important technological advancement in the next 10 years? Explain your reasoning.",
+          timeLimit: 90,
+          preparationTime: 30
+        },
+        correctAnswer: null,
+        points: 4,
+      }
     ];
 
     // Add all questions to storage

@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
+import { Textarea } from '@/components/ui/textarea';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { useAuth } from '@/hooks/use-auth';
 import { useToast } from '@/hooks/use-toast';
@@ -240,7 +241,7 @@ export default function TestInterface() {
                         Question {currentQuestionIndex + 1}
                       </h4>
                       <p className="text-foreground mb-6" data-testid="text-question">
-                        {(currentQuestion.content as any).question}
+                        {(currentQuestion.content as any).question || (currentQuestion.content as any).prompt}
                       </p>
                       
                       {/* Multiple Choice Options */}
@@ -261,6 +262,52 @@ export default function TestInterface() {
                             ))}
                           </div>
                         </RadioGroup>
+                      )}
+
+                      {/* Essay Questions */}
+                      {currentQuestion.questionType === 'essay' && (
+                        <div className="space-y-4">
+                          <div className="bg-muted/30 p-4 rounded-lg">
+                            <div className="flex justify-between text-sm text-muted-foreground mb-2">
+                              <span>Word limit: {(currentQuestion.content as any).minWords}-{(currentQuestion.content as any).maxWords} words</span>
+                              <span>Time limit: {(currentQuestion.content as any).timeLimit} minutes</span>
+                            </div>
+                          </div>
+                          <Textarea
+                            placeholder="Type your essay here..."
+                            value={answers[currentQuestion.id] || ''}
+                            onChange={(e) => handleAnswerChange(e.target.value)}
+                            className="min-h-[300px] resize-none"
+                            data-testid="essay-textarea"
+                          />
+                          <div className="text-sm text-muted-foreground">
+                            Words: {(answers[currentQuestion.id] || '').split(/\s+/).filter(word => word.length > 0).length}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Audio Response Questions */}
+                      {currentQuestion.questionType === 'audio_response' && (
+                        <div className="space-y-4">
+                          <div className="bg-muted/30 p-4 rounded-lg">
+                            <div className="flex justify-between text-sm text-muted-foreground mb-2">
+                              <span>Preparation time: {(currentQuestion.content as any).preparationTime} seconds</span>
+                              <span>Response time: {(currentQuestion.content as any).timeLimit} seconds</span>
+                            </div>
+                          </div>
+                          <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 p-4 rounded-lg">
+                            <p className="text-sm text-yellow-800 dark:text-yellow-200">
+                              🎤 Audio recording feature will be available in the full version. For now, you can type your response below.
+                            </p>
+                          </div>
+                          <Textarea
+                            placeholder="Type your spoken response here (this would normally be recorded)..."
+                            value={answers[currentQuestion.id] || ''}
+                            onChange={(e) => handleAnswerChange(e.target.value)}
+                            className="min-h-[200px] resize-none"
+                            data-testid="audio-response-textarea"
+                          />
+                        </div>
                       )}
                     </div>
                   </>
