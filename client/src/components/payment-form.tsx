@@ -66,6 +66,7 @@ export function PaymentForm() {
         key: publicKey,
         email: user.email,
         amount: amount,
+        currency: 'USD',
         ref: reference,
         onSuccess: async (transaction) => {
           try {

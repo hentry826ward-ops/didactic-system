@@ -12,6 +12,7 @@ export interface PaystackOptions {
   key: string;
   email: string;
   amount: number;
+  currency?: string;
   ref: string;
   onSuccess: (transaction: any) => void;
   onCancel: () => void;
