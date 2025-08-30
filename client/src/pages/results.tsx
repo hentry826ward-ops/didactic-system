@@ -5,30 +5,36 @@ import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '@/hooks/use-auth';
 import { Certificate } from '@/components/certificate';
+import type { Test } from '@shared/schema';
 
 export default function Results() {
   const { testId } = useParams();
   const [, setLocation] = useLocation();
   const { user } = useAuth();
 
-  const { data: test, isLoading } = useQuery({
+  const { data: test, isLoading } = useQuery<Test>({
     queryKey: ['/api/tests', testId],
     enabled: !!testId && testId !== 'sample',
   });
 
   // Mock data for sample test
-  const sampleTest = {
+  const sampleTest: Test = {
     id: 'sample',
-    overallScore: '8.5',
-    proficiencyLevel: 'C1',
+    userId: 'sample-user',
+    status: 'completed',
+    startedAt: new Date(),
+    completedAt: new Date(),
+    answers: {},
     scores: {
       reading: 8.0,
       listening: 9.0,
       writing: 8.5,
       speaking: 8.5,
     },
+    overallScore: '8.5',
+    proficiencyLevel: 'C1',
     certificateId: 'ECP-SAMPLE-123456',
-    completedAt: new Date(),
+    createdAt: new Date(),
   };
 
   const testData = testId === 'sample' ? sampleTest : test;

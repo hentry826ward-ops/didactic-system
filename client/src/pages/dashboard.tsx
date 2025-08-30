@@ -11,7 +11,7 @@ export default function Dashboard() {
   const [, setLocation] = useLocation();
   const { user } = useAuth();
 
-  const { data: tests = [], isLoading } = useQuery({
+  const { data: tests = [], isLoading } = useQuery<Test[]>({
     queryKey: ['/api/users', user?.id, 'tests'],
     enabled: !!user?.id,
   });

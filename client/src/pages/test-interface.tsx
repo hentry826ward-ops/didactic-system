@@ -10,7 +10,7 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { useAuth } from '@/hooks/use-auth';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest, queryClient } from '@/lib/queryClient';
-import type { TestQuestion } from '@shared/schema';
+import type { TestQuestion, Test } from '@shared/schema';
 import type { TestSession } from '@/types/test';
 
 export default function TestInterface() {
@@ -27,12 +27,12 @@ export default function TestInterface() {
   const [testStarted, setTestStarted] = useState(false);
 
   // Load test questions
-  const { data: questions = [], isLoading } = useQuery({
+  const { data: questions = [], isLoading } = useQuery<TestQuestion[]>({
     queryKey: ['/api/questions'],
   });
 
   // Load test details
-  const { data: test } = useQuery({
+  const { data: test } = useQuery<Test>({
     queryKey: ['/api/tests', testId],
     enabled: !!testId && testId !== 'sample',
   });
@@ -225,33 +225,33 @@ export default function TestInterface() {
                 {currentQuestion ? (
                   <>
                     {/* Reading Passage */}
-                    {currentQuestion.content.passage && (
+                    {(currentQuestion.content as any).passage && (
                       <div className="mb-8">
                         <h3 className="text-lg font-semibold text-foreground mb-4">Reading Passage</h3>
                         <div className="prose max-w-none text-muted-foreground leading-relaxed" data-testid="text-passage">
-                          <p>{currentQuestion.content.passage}</p>
+                          <p>{(currentQuestion.content as any).passage}</p>
                         </div>
                       </div>
                     )}
                     
                     {/* Question */}
-                    <div className={currentQuestion.content.passage ? "border-t border-border pt-8" : ""}>
+                    <div className={(currentQuestion.content as any).passage ? "border-t border-border pt-8" : ""}>
                       <h4 className="text-lg font-semibold text-foreground mb-4" data-testid="text-question-number">
                         Question {currentQuestionIndex + 1}
                       </h4>
                       <p className="text-foreground mb-6" data-testid="text-question">
-                        {currentQuestion.content.question}
+                        {(currentQuestion.content as any).question}
                       </p>
                       
                       {/* Multiple Choice Options */}
-                      {currentQuestion.questionType === 'multiple_choice' && currentQuestion.content.options && (
+                      {currentQuestion.questionType === 'multiple_choice' && (currentQuestion.content as any).options && (
                         <RadioGroup 
                           value={answers[currentQuestion.id] || ''}
                           onValueChange={handleAnswerChange}
                           data-testid="radio-group-options"
                         >
                           <div className="space-y-3">
-                            {currentQuestion.content.options.map((option: string, index: number) => (
+                            {(currentQuestion.content as any).options.map((option: string, index: number) => (
                               <div key={index} className="flex items-start space-x-3 p-4 border border-border rounded-lg hover:bg-muted/50 cursor-pointer transition-colors">
                                 <RadioGroupItem value={option} id={`option-${index}`} className="mt-1" />
                                 <Label htmlFor={`option-${index}`} className="cursor-pointer flex-1" data-testid={`option-${index}`}>

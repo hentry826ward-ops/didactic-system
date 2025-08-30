@@ -73,6 +73,10 @@ export class MemStorage implements IStorage {
       status: "pending",
       startedAt: null,
       completedAt: null,
+      answers: null,
+      scores: null,
+      overallScore: null,
+      proficiencyLevel: null,
       certificateId: `ECP-${new Date().getFullYear()}-${Math.random().toString(36).substr(2, 6).toUpperCase()}`,
       createdAt: new Date(),
     };
@@ -102,6 +106,8 @@ export class MemStorage implements IStorage {
     const payment: Payment = {
       ...insertPayment,
       id,
+      testId: insertPayment.testId || null,
+      status: insertPayment.status || "pending",
       createdAt: new Date(),
     };
     this.payments.set(id, payment);
